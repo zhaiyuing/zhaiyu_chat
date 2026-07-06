@@ -1,0 +1,16 @@
+{
+  "email": {
+    "user": "your_email@example.com",
+    "pass": "your_password"
+  },
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3308,
+    "password": "your_password"
+  },
+  "redis": {
+    "host": "127.0.0.1",
+    "port": 6380,
+    "password": "your_password"
+  }
+}

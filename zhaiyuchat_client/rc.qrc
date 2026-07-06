@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>res/zhaiyu.jpg</file>
+        <file>style/stylesheet.qss</file>
+        <file>res/zhaiyuchat.ico</file>
+    </qresource>
+</RCC>

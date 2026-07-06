@@ -1,0 +1,17 @@
+QDialog#LoginDialog,#RegisterDialog{
+    background-color:rgb(255,255,255);
+}
+
+QDialog#LoginDialog #forget_label{
+    color:blue;
+}
+QDialog#LoginDialog #forget_label:hover{
+    color:red;
+}
+
+QDialog#RegisterDialog #error_tip_label[state='normal']{
+    color:green;
+}
+QDialog#RegisterDialog #error_tip_label[state='err']{
+    color:red;
+}

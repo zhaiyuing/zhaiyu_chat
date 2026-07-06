@@ -1,0 +1,48 @@
+# Qt / Qt Creator
+*.pro.user
+*.qmake.stash
+ui_*.h
+qrc_*.cpp
+
+# Build artifacts
+build/
+bin/
+*/build/
+Debug/
+Release/
+*.o
+*.obj
+*.exe
+*.ilk
+*.pdb
+
+# Visual Studio
+*.sln
+*.vcxproj.user
+*.vcxproj.filters
+.vs/
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Ignore config files (project-specific, per request)
+**/config.ini
+**/config.json
+config.ini
+config.json
+
+# Misc
+*.pyc
+__pycache__/
