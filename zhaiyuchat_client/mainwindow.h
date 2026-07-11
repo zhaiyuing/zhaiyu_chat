@@ -30,7 +30,8 @@ public:
     ~MainWindow();
 
 public slots:
-    void slot_switch_reg();
+    void SlotSwitchReg();
+    void SlotSwitchLogin();
 
 private:
     Ui::MainWindow *ui;
@@ -39,3 +40,35 @@ private:
 
 };
 #endif // MAINWINDOW_H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

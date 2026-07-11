@@ -19,7 +19,35 @@ private:
     Ui::LoginDialog *ui;
 
 signals:
-    void sig_switch_reg();
+    void switchRegister();
 };
 
 #endif // LOGINDIALOG_H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
