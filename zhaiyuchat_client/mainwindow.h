@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "logindialog.h"
 #include "registerdialog.h"
+#include "resetdialog.h"
 
 /******************************************************************************
  *
@@ -30,13 +31,16 @@ public:
     ~MainWindow();
 
 public slots:
-    void SlotSwitchReg();
-    void SlotSwitchLogin();
+    void SlotSwitchReg();               //从 登陆界面 进入 注册界面
+    void SlotSwitchLogin();             //从 注册界面 返回 登录界面
+    void SlotSwitchReset();             //从 登陆界面 进入 重置密码界面
+    void SlotSwitchLogin2();            //从 重置密码界面 返回 登录界面
 
 private:
     Ui::MainWindow *ui;
     LoginDialog * _login_dlg;
     RegisterDialog * _reg_dlg;
+    ResetDialog * _reset_dlg;
 
 };
 #endif // MAINWINDOW_H

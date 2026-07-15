@@ -2,13 +2,6 @@ QDialog#LoginDialog,#RegisterDialog{
     background-color:rgb(255,255,255);
 }
 
-QDialog#LoginDialog #forget_label{
-    color:blue;
-}
-QDialog#LoginDialog #forget_label:hover{
-    color:red;
-}
-
 QDialog#RegisterDialog #error_tip_label[state='normal']{
     color:green;
 }
@@ -16,6 +9,12 @@ QDialog#RegisterDialog #error_tip_label[state='err']{
     color:red;
 }
 
+QDialog#ResetDialog #err_tip[state='normal']{
+    color:green;
+}
+QDialog#ResetDialog #err_tip[state='err']{
+    color:red;
+}
 
 #pass_visible[state='unvisible']{
    border-image: url(:/res/unvisible.png);
@@ -49,3 +48,42 @@ QDialog#RegisterDialog #error_tip_label[state='err']{
 #confirm_visible[state='visible_hover']{
    border-image: url(:/res/visible_hover.png);
 }
+
+QDialog#LoginDialog #forget_label[state='normal'],#forget_label[state='selected']{
+    color:blue;
+}
+QDialog#LoginDialog #forget_label[state='hover'],#forget_label[state='selected_hover']{
+    color:red;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

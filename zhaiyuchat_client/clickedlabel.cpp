@@ -3,7 +3,8 @@
 
 ClickedLabel::ClickedLabel(QWidget *parent) : QLabel(parent), _curstate(ClickLbState::Normal)
 {
-
+    //鼠标光标悬浮时为手指图标
+    this->setCursor(Qt::PointingHandCursor);
 }
 
 // 处理鼠标点击事件

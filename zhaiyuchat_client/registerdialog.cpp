@@ -39,10 +39,6 @@ RegisterDialog::RegisterDialog(QWidget *parent)
         checkVerifyValid();
     });
 
-    //鼠标光标悬浮时为手指图标
-    ui->pass_visible->setCursor(Qt::PointingHandCursor);
-    ui->confirm_visible->setCursor(Qt::PointingHandCursor);
-
     //normal为密码不可见，select为密码可见
     ui->pass_visible->SetState("unvisible", "unvisible_hover", "",
                                "visible",   "visible_hover",   "");
@@ -299,6 +295,12 @@ void RegisterDialog::on_sure_btn_clicked()
     json_obj["verifycode"] = ui->verify_edit->text();
     HttpMgr::GetInstance()->PostHttpReq(QUrl(gate_url_prefix+"/user_register"),
                                         json_obj, ReqId::ID_REG_USER, Modules::REGISTERMOD);
+}
+
+void RegisterDialog::on_cancel_btn_clicked()
+{
+    qDebug() << "cancel btn clicked ";
+    emit sigSwitchLogin();
 }
 
 void RegisterDialog::on_return_btn_clicked()
