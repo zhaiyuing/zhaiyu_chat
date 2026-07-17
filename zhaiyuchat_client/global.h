@@ -20,6 +20,8 @@ extern std::function<void(QWidget*)> repolish;
 
 extern std::function<QString(QString)> xorString;
 
+extern QString gate_url_prefix;
+
 enum ReqId{
     ID_GET_VERIFY_CODE = 1001,  //获取验证码
     ID_REG_USER = 1002,         //注册用户
@@ -31,7 +33,8 @@ enum ReqId{
 
 enum Modules{
     REGISTERMOD = 0,            //注册模式
-    RESETMOD = 1                //重置密码模式
+    RESETMOD = 1,               //重置密码模式
+    LOGINMOD = 2,               //登录模式
 };
 
 enum TipErr{
@@ -55,7 +58,12 @@ enum ClickLbState{
     Selected = 1
 };
 
-extern QString gate_url_prefix;
+struct ServerInfo{
+    QString Host;
+    QString Port;
+    QString Token;
+    int Uid;
+};
 
 #endif // GLOBAL_H
 
