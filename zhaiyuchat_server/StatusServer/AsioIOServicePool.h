@@ -20,7 +20,7 @@ public:
 	boost::asio::io_context& GetIOService();
 	void Stop();
 private:
-	AsioIOServicePool(std::size_t size = 2/*std::thread::hardware_concurrency()*/);
+	AsioIOServicePool(std::size_t size = std::thread::hardware_concurrency());
 	std::vector<IOService> _ioServices;
 	std::vector<WorkPtr> _works;
 	std::vector<std::thread> _threads;

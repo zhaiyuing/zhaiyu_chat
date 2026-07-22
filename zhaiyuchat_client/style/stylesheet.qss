@@ -16,6 +16,13 @@ QDialog#ResetDialog #err_tip[state='err']{
     color:red;
 }
 
+QDialog#LoginDialog #err_tip[state='normal']{
+    color:green;
+}
+QDialog#LoginDialog #err_tip[state='err']{
+    color:red;
+}
+
 #pass_visible[state='unvisible']{
    border-image: url(:/res/unvisible.png);
 }
