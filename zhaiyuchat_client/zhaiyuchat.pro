@@ -12,32 +12,46 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    clickedlabel.cpp \
+    chatdialog.cpp \
+    chatuserlist.cpp \
+    chatuserwid.cpp \
+    customizeedit.cpp \
     global.cpp \
     httpmgr.cpp \
+    listitembase.cpp \
     logindialog.cpp \
     main.cpp \
     mainwindow.cpp \
     registerdialog.cpp \
     resetdialog.cpp \
+    statebtn.cpp \
+    statelabel.cpp \
     tcpmgr.cpp \
     timerbtn.cpp \
     usermgr.cpp
 
 HEADERS += \
-    clickedlabel.h \
+    chatdialog.h \
+    chatuserlist.h \
+    chatuserwid.h \
+    customizeedit.h \
     global.h \
     httpmgr.h \
+    listitembase.h \
     logindialog.h \
     mainwindow.h \
     registerdialog.h \
     resetdialog.h \
     singleton.h \
+    statebtn.h \
+    statelabel.h \
     tcpmgr.h \
     timerbtn.h \
     usermgr.h
 
 FORMS += \
+    chatdialog.ui \
+    chatuserwid.ui \
     logindialog.ui \
     mainwindow.ui \
     registerdialog.ui \

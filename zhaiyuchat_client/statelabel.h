@@ -1,14 +1,14 @@
-#ifndef CLICKEDLABEL_H
-#define CLICKEDLABEL_H
+#ifndef STATELABEL_H
+#define STATELABEL_H
 
 #include <QLabel>
 #include "global.h"
 
-class ClickedLabel : public QLabel
+class StateLabel : public QLabel
 {
     Q_OBJECT
 public:
-    ClickedLabel(QWidget *parent=nullptr);
+    StateLabel(QWidget *parent=nullptr);
     virtual void mousePressEvent(QMouseEvent *ev) override;
     virtual void enterEvent(QEnterEvent *event) override;
     virtual void leaveEvent(QEvent *event) override;
@@ -31,7 +31,7 @@ signals:
     void clicked();
 };
 
-#endif // CLICKEDLABEL_H
+#endif // STATELABEL_H
 
 
 

@@ -58,6 +58,25 @@ enum ClickLbState{
     Selected = 1
 };
 
+//聊天界面几种模式
+enum ChatUIMode{
+    SearchMode,     //搜索模式
+    ChatMode,       //聊天模式
+    ContactMode,    //查找联系人模式
+};
+
+//自定义QListWidgetItem的几种类型
+enum ListItemType{
+    CHAT_USER_ITEM,     //聊天用户
+    CONTACT_USER_ITEM,  //联系人用户
+    SEARCH_USER_ITEM,   //搜索到的用户
+    ADD_USER_TIP_ITEM,  //提示添加用户
+    INVALID_ITEM,       //不可点击条目
+    GROUP_TIP_ITEM,     //分组提示条目
+    LINE_ITEM,          //分割线
+    APPLY_FRIEND_ITEM,  //好友申请
+};
+
 struct ServerInfo{
     QString Host;
     QString Port;

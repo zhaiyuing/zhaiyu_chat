@@ -267,7 +267,7 @@
             </widget>
            </item>
            <item>
-            <widget class="ClickedLabel" name="pass_visible">
+            <widget class="StateLabel" name="pass_visible">
              <property name="minimumSize">
               <size>
                <width>20</width>
@@ -343,7 +343,7 @@
             </widget>
            </item>
            <item>
-            <widget class="ClickedLabel" name="confirm_visible">
+            <widget class="StateLabel" name="confirm_visible">
              <property name="minimumSize">
               <size>
                <width>20</width>
@@ -640,14 +640,14 @@
  </widget>
  <customwidgets>
   <customwidget>
+   <class>StateLabel</class>
+   <extends>QLabel</extends>
+   <header location="global">statelabel.h</header>
+  </customwidget>
+  <customwidget>
    <class>TimerBtn</class>
    <extends>QPushButton</extends>
    <header>timerbtn.h</header>
-  </customwidget>
-  <customwidget>
-   <class>ClickedLabel</class>
-   <extends>QLabel</extends>
-   <header>clickedlabel.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

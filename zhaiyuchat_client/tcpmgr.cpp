@@ -150,7 +150,11 @@ void TcpMgr::initHandlers()
         //     UserMgr::GetInstance()->AppendFriendList(jsonObj["friend_list"].toArray());
         // }
 
-        emit sig_swich_chatdlg();
+        UserMgr::GetInstance()->SetUid(jsonObj["uid"].toInt());
+        UserMgr::GetInstance()->SetName(jsonObj["name"].toString());
+        UserMgr::GetInstance()->SetToken(jsonObj["token"].toString());
+
+        emit sig_switch_chatdlg();
     });
 }
 

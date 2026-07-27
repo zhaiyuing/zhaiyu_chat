@@ -296,7 +296,7 @@
         </spacer>
        </item>
        <item>
-        <widget class="ClickedLabel" name="forget_label">
+        <widget class="StateLabel" name="forget_label">
          <property name="minimumSize">
           <size>
            <width>0</width>
@@ -467,9 +467,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>ClickedLabel</class>
+   <class>StateLabel</class>
    <extends>QLabel</extends>
-   <header>clickedlabel.h</header>
+   <header location="global">statelabel.h</header>
   </customwidget>
  </customwidgets>
  <resources>

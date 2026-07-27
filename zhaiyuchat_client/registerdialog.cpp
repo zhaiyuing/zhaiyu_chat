@@ -46,7 +46,7 @@ RegisterDialog::RegisterDialog(QWidget *parent)
                                   "visible",   "visible_hover",   "");
 
     //连接点击事件
-    connect(ui->pass_visible, &ClickedLabel::clicked, this, [this]() {
+    connect(ui->pass_visible, &StateLabel::clicked, this, [this]() {
         auto state = ui->pass_visible->GetCurState();
         if(state == ClickLbState::Normal){
             ui->pass_edit->setEchoMode(QLineEdit::Password);
@@ -56,7 +56,7 @@ RegisterDialog::RegisterDialog(QWidget *parent)
         qDebug() << "Label was clicked!";
     });
 
-    connect(ui->confirm_visible, &ClickedLabel::clicked, this, [this]() {
+    connect(ui->confirm_visible, &StateLabel::clicked, this, [this]() {
         auto state = ui->confirm_visible->GetCurState();
         if(state == ClickLbState::Normal){
             ui->second_confirm_edit->setEchoMode(QLineEdit::Password);
