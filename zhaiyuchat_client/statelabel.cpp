@@ -14,18 +14,41 @@ void StateLabel::mousePressEvent(QMouseEvent *event)
         if(_curstate == ClickLbState::Normal){
             qDebug()<<"clicked , change to selected hover: "<< _selected_hover;
             _curstate = ClickLbState::Selected;
-            setProperty("state",_selected_hover);
+            setProperty("state",_selected_press);
             repolish(this);
             update();
 
         }else{
             qDebug()<<"clicked , change to normal hover: "<< _normal_hover;
             _curstate = ClickLbState::Normal;
+            setProperty("state",_normal_press);
+            repolish(this);
+            update();
+        }
+        return;
+    }
+    // 调用基类的mousePressEvent以保证正常的事件处理
+    QLabel::mousePressEvent(event);
+}
+
+//处理鼠标抬起事件
+void StateLabel::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) {
+        if(_curstate == ClickLbState::Normal){
+            // qDebug()<<"ReleaseEvent , change to normal hover: "<< _normal_hover;
             setProperty("state",_normal_hover);
+            repolish(this);
+            update();
+
+        }else{
+            //  qDebug()<<"ReleaseEvent , change to select hover: "<< _selected_hover;
+            setProperty("state",_selected_hover);
             repolish(this);
             update();
         }
         emit clicked();
+        return;
     }
     // 调用基类的mousePressEvent以保证正常的事件处理
     QLabel::mousePressEvent(event);

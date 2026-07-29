@@ -10,6 +10,7 @@ class StateLabel : public QLabel
 public:
     StateLabel(QWidget *parent=nullptr);
     virtual void mousePressEvent(QMouseEvent *ev) override;
+    virtual void mouseReleaseEvent(QMouseEvent *ev) override;
     virtual void enterEvent(QEnterEvent *event) override;
     virtual void leaveEvent(QEvent *event) override;
     void SetState(QString normal = "", QString hover = "", QString press = "",

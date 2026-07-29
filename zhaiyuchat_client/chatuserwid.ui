@@ -152,7 +152,7 @@
       <item>
        <widget class="QLabel" name="time_lb">
         <property name="text">
-         <string>11:45</string>
+         <string>13:14</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignmentFlag::AlignCenter</set>
