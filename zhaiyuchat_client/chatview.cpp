@@ -27,6 +27,13 @@ ChatView::ChatView(QWidget *parent) : QWidget(parent), isAppended(false)
     QScrollBar *pVScrollBar = m_pScrollArea->verticalScrollBar();
     connect(pVScrollBar, &QScrollBar::rangeChanged, this, &ChatView::onVScrollBarMoved);
 
+    //debug
+    //把垂直ScrollBar放到上边 而不是原来的并排
+    QHBoxLayout *pHLayout_2 = new QHBoxLayout();
+    pHLayout_2->addWidget(pVScrollBar, 0, Qt::AlignRight);
+    pHLayout_2->setContentsMargins(0, 0, 0, 0);
+    m_pScrollArea->setLayout(pHLayout_2);
+
     pVScrollBar->setHidden(true);
 
     m_pScrollArea->setWidgetResizable(true);
