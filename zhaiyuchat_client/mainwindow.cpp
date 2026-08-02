@@ -22,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent)
     //连接创建聊天界面信号
     connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_switch_chatdlg, this, &MainWindow::SlotSwitchChat);
 
-    //debug，记得删
+    //debug，用于调试直接展示chatdialog，完整展示时注掉
     emit TcpMgr::GetInstance()->sig_switch_chatdlg();
 }
 
