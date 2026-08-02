@@ -48,13 +48,30 @@ ChatDialog::ChatDialog(QWidget *parent)
 
     connect(ui->chat_user_list, &ChatUserList::sig_loading_chat_user, this, &ChatDialog::slot_loading_chat_user);
     addChatUserList();
+
+    QPixmap pixmap(":/res/zhaiyu.jpg");
+    ui->side_head_lb->setPixmap(pixmap); // 将图片设置到QLabel上
+    QPixmap scaledPixmap = pixmap.scaled( ui->side_head_lb->size(), Qt::KeepAspectRatio); // 将图片缩放到label的大小
+    ui->side_head_lb->setPixmap(scaledPixmap); // 将缩放后的图片设置到QLabel上
+    ui->side_head_lb->setScaledContents(true); // 设置QLabel自动缩放图片内容以适应大小
+
+    ui->side_chat_wid->SetState("normal","hover","pressed","selected_normal","selected_hover","selected_pressed");
+    ui->side_contact_wid->SetState("normal","hover","pressed","selected_normal","selected_hover","selected_pressed");
+
+    AddWidGroup(ui->side_chat_wid);
+    AddWidGroup(ui->side_contact_wid);
+
+    connect(ui->side_chat_wid, &StateWidget::clicked, this, &ChatDialog::slot_side_chat);
+    connect(ui->side_contact_wid, &StateWidget::clicked, this, &ChatDialog::slot_side_contact);
+
+    //链接搜索框输入变化
+    connect(ui->search_edit, &QLineEdit::textChanged, this, &ChatDialog::slot_text_changed);
 }
 
 ChatDialog::~ChatDialog()
 {
     delete ui;
 }
-
 
 void ChatDialog::ShowSearch(bool bsearch)
 {
@@ -74,6 +91,11 @@ void ChatDialog::ShowSearch(bool bsearch)
         ui->con_user_list->show();
         _mode = ChatUIMode::ContactMode;
     }
+}
+
+void ChatDialog::AddWidGroup(StateWidget *wid)
+{
+    _wid_list.push_back(wid);
 }
 
 //debug
@@ -122,6 +144,17 @@ void ChatDialog::addChatUserList()
     }
 }
 
+void ChatDialog::ClearOtherWidgetState(StateWidget *wid)
+{
+    for(auto & ele: _wid_list){
+        if(ele == wid){
+            continue;
+        }
+
+        ele->ClearState();
+    }
+}
+
 void ChatDialog::slot_loading_chat_user()
 {
     if(_b_loading){
@@ -140,6 +173,31 @@ void ChatDialog::slot_loading_chat_user()
     _b_loading = false;
 }
 
+void ChatDialog::slot_side_chat()
+{
+    qDebug()<< "receive side chat clicked";
+    ClearOtherWidgetState(ui->side_chat_wid);
+    ui->stackedWidget->setCurrentWidget(ui->chat_page);
+    _state = ChatUIMode::ChatMode;
+    ShowSearch(false);
+}
+
+void ChatDialog::slot_side_contact()
+{
+    qDebug()<< "receive side contact clicked";
+    ClearOtherWidgetState(ui->side_contact_wid);
+    ui->stackedWidget->setCurrentWidget(ui->friend_apply_page);
+    _state = ChatUIMode::ContactMode;
+    ShowSearch(false);
+}
+
+void ChatDialog::slot_text_changed(const QString &str)
+{
+    //qDebug() << "receive slot text changed str is " << str;
+    if(!str.isEmpty()){
+        ShowSearch(true);
+    }
+}
 
 
 

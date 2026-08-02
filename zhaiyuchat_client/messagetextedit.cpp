@@ -154,15 +154,29 @@ void MessageTextEdit::insertFromMimeData(const QMimeData *source)
 {
     QStringList urls = getUrl(source->text());
 
-    if(urls.isEmpty())
+    // 优先尝试原有规则：解析带///的图片或文件路径
+    if(!urls.isEmpty()){
+        foreach (QString url, urls)
+        {
+            if(isImage(url))
+                insertImages(url);
+            else
+                insertTextFile(url);
+        }
         return;
+    }
 
-    foreach (QString url, urls)
-    {
-        if(isImage(url))
-            insertImages(url);
-        else
-            insertTextFile(url);
+    // 自定义解析失败时，回退为普通文本粘贴/拖拽
+    if (source->hasText()) {
+        QString text = source->text();
+
+        // 直接插入到当前输入框光标位置
+        QTextCursor cursor = this->textCursor();
+        cursor.insertText(text);
+
+        // 把这段普通文本也记入消息列表，保证 getMsgList() 能按顺序返回
+        QPixmap emptyPix;
+        insertMsgList(mMsgList, "text", text, emptyPix);
     }
 }
 

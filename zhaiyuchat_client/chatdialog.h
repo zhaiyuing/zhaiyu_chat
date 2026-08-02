@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include "global.h"
+#include "statewidget.h"
 
 namespace Ui {
 class ChatDialog;
@@ -16,16 +17,22 @@ public:
     explicit ChatDialog(QWidget *parent = nullptr);
     ~ChatDialog();
     void addChatUserList();
+    void ClearOtherWidgetState(StateWidget *wid);
 
 private:
     void ShowSearch(bool bsearch = false);
+    void AddWidGroup(StateWidget *wid);
 
     Ui::ChatDialog *ui;
     ChatUIMode _mode;
     ChatUIMode _state;
     bool _b_loading;
+    QList<StateWidget*> _wid_list;
 private slots:
     void slot_loading_chat_user();
+    void slot_side_chat();
+    void slot_side_contact();
+    void slot_text_changed(const QString &str);
 };
 
 #endif // CHATDIALOG_H
