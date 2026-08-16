@@ -3,10 +3,13 @@
 #include "adduseritem.h"
 // #include "invaliditem.h"
 // #include "findsuccessdlg.h"
+#include "findsuccessdlg.h"
 #include "tcpmgr.h"
 #include "customizeedit.h"
 // #include "findfaildlg.h"
 #include "loadingdlg.h"
+#include "findsuccessdlg.h"
+#include "userdata.h"
 
 SearchList::SearchList(QWidget *parent)
     : QListWidget(parent), _find_dlg(nullptr), _search_edit(nullptr), _send_pending(false)
@@ -26,7 +29,10 @@ SearchList::SearchList(QWidget *parent)
 
 void SearchList::CloseFindDlg()
 {
-
+    if(_find_dlg){
+        _find_dlg->hide();
+        _find_dlg = nullptr;
+    }
 }
 
 void SearchList::SetSearchEdit(QWidget *edit)
@@ -60,7 +66,56 @@ void SearchList::addTipItem()
 
 void SearchList::slot_item_clicked(QListWidgetItem *item)
 {
+    QWidget *widget = this->itemWidget(item); //获取自定义widget对象
+    if(!widget){
+        qDebug() << "slot item clicked widget is nullptr";
+        return;
+    }
 
+    //对自定义widget进行操作，将item转化为基类ListItemBase
+    ListItemBase *customItem = qobject_cast<ListItemBase*>(widget);
+    if(!customItem){
+        qDebug() << "slot item clicked widget is nullptr";
+        return;
+    }
+
+    auto itemType = customItem->GetItemType();
+    if(itemType == ListItemType::INVALID_ITEM){
+        qDebug()<< "slot invalid item clicked ";
+        return;
+    }
+
+    if(itemType == ListItemType::ADD_USER_TIP_ITEM){
+        /*if (_send_pending) {
+            return;
+        }
+
+        if (!_search_edit) {
+            return;
+        }
+        waitPending(true);
+        auto search_edit = dynamic_cast<CustomizeEdit*>(_search_edit);
+        auto uid_str = search_edit->text();
+        //此处发送请求给server
+        QJsonObject jsonObj;
+        jsonObj["uid"] = uid_str;
+
+        QJsonDocument doc(jsonObj);
+        QByteArray jsonData = doc.toJson(QJsonDocument::Compact);
+
+        //发送tcp请求给chat server
+        emit TcpMgr::GetInstance()->sig_send_data(ReqId::ID_SEARCH_USER_REQ, jsonData);*/
+        //起始debug，记得删
+        _find_dlg = std::make_shared<FindSuccessDlg>(this);
+        auto si = std::make_shared<SearchInfo>(0,"宅鱼大王","宅鱼大王","hello ,are you ok?",0,"");
+        std::dynamic_pointer_cast<FindSuccessDlg>(_find_dlg)->SetSearchInfo(si);
+        _find_dlg->show();
+        //终止debug
+        return;
+    }
+
+    //清除弹出框
+    CloseFindDlg();
 }
 
 void SearchList::slot_user_search(std::shared_ptr<SearchInfo> si)
