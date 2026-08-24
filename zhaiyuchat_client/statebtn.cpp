@@ -4,6 +4,7 @@
 StateBtn::StateBtn(QWidget *parent):QPushButton (parent)
 {
     setCursor(Qt::PointingHandCursor); // 设置光标为小手
+    setFocusPolicy(Qt::NoFocus);       // 无焦点，避免回车事件
 }
 
 StateBtn::~StateBtn(){
